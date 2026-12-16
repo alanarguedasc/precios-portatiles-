@@ -11,8 +11,8 @@
 <link rel="manifest" href="manifest.json">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;padding-bottom:150px}
-header{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,#1e293b,#0f172a);padding:14px 16px 10px;border-bottom:2px solid #334155;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;padding-bottom:80px}
+header{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,#1e293b,#0f172a);padding:14px 16px;border-bottom:2px solid #334155;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 h1{font-size:16px;font-weight:700;color:#38bdf8;margin-bottom:10px;display:flex;align-items:center;gap:8px}
 h1 span{font-size:11px;color:#64748b;font-weight:400;margin-left:auto}
 .search{width:100%;padding:12px 16px;border-radius:12px;border:2px solid #334155;background:#1e293b;color:#e2e8f0;font-size:15px;outline:none;transition:.2s}
@@ -21,69 +21,21 @@ h1 span{font-size:11px;color:#64748b;font-weight:400;margin-left:auto}
 .filters::-webkit-scrollbar{display:none}
 .filter{padding:7px 14px;border-radius:20px;border:1.5px solid #334155;background:#1e293b;color:#94a3b8;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;transition:.2s}
 .filter.active{background:#38bdf8;color:#0f172a;border-color:#38bdf8}
-
-/* Rango de precio */
-.range-box{margin-top:10px;padding:10px 12px;background:#1e293b;border-radius:12px;border:1px solid #334155}
-.range-box .lbl{font-size:11px;color:#94a3b8;margin-bottom:6px;display:flex;justify-content:space-between}
-.range-box .lbl b{color:#38bdf8}
-.range-box input[type=range]{width:100%;accent-color:#38bdf8;height:22px}
-.range-row{display:flex;gap:8px;align-items:center}
-.range-row input[type=range]{flex:1}
-
-.count{font-size:11px;color:#64748b;padding:10px 16px 0;display:flex;justify-content:space-between}
-.clear-range{color:#38bdf8;cursor:pointer;font-weight:600;font-size:11px}
-
-.laptop{margin:10px 16px;padding:14px;background:#1e293b;border-radius:14px;border:1px solid #334155;border-left:4px solid #38bdf8;transition:.2s}
+.count{font-size:11px;color:#64748b;padding:8px 16px 0}
+.laptop{margin:10px 16px;padding:14px;background:#1e293b;border-radius:14px;border:1px solid #334155;border-left:4px solid #38bdf8;cursor:pointer;transition:.2s}
+.laptop:active{transform:scale(.98);background:#273549}
 .laptop .brand{font-size:11px;font-weight:700;color:#38bdf8;letter-spacing:.5px;text-transform:uppercase}
 .laptop .model{font-size:15px;font-weight:700;color:#f1f5f9;margin:3px 0 6px}
 .laptop .specs{font-size:12px;color:#94a3b8;line-height:1.6}
 .laptop .specs b{color:#cbd5e1;font-weight:600}
-.price-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px dashed #334155;gap:10px}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px dashed #334155}
 .price-base{font-size:12px;color:#64748b;text-decoration:line-through}
 .price-final{font-size:20px;font-weight:800;color:#22c55e}
+.price-final .bs{font-size:12px;color:#22c55e;font-weight:600}
 .discount{font-size:11px;color:#f59e0b;font-weight:700;background:rgba(245,158,11,.12);padding:2px 8px;border-radius:8px;margin-left:6px}
-.add-btn{background:#38bdf8;color:#0f172a;border:none;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.15s;flex-shrink:0}
-.add-btn:active{transform:scale(.94)}
-.add-btn.in-cart{background:#22c55e}
-
 .empty{text-align:center;padding:60px 20px;color:#64748b}
 .empty .emoji{font-size:48px;margin-bottom:12px}
-
-/* Carrito flotante */
-.cart-bar{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;padding:14px 18px;display:none;align-items:center;justify-content:space-between;z-index:200;box-shadow:0 -4px 16px rgba(0,0,0,.5);cursor:pointer}
-.cart-bar.show{display:flex}
-.cart-bar .info{font-size:13px;font-weight:700}
-.cart-bar .total{font-size:18px;font-weight:900}
-.cart-bar .go{background:rgba(255,255,255,.2);padding:7px 14px;border-radius:20px;font-size:12px;font-weight:800}
-
-/* Modal cotización */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:300;display:none;align-items:flex-end}
-.modal.show{display:flex}
-.modal-content{background:#1e293b;width:100%;max-height:88vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;animation:slideUp .25s ease}
-@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
-.modal-head{padding:16px 18px;border-bottom:1px solid #334155;display:flex;justify-content:space-between;align-items:center}
-.modal-head h2{font-size:16px;color:#38bdf8}
-.close-x{background:none;border:none;color:#94a3b8;font-size:26px;cursor:pointer;line-height:1;padding:0 6px}
-.modal-body{overflow-y:auto;padding:12px 18px;flex:1}
-.quote-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #334155;align-items:center}
-.quote-item .qi-info{flex:1;min-width:0}
-.quote-item .qi-name{font-size:13px;font-weight:700;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.quote-item .qi-sub{font-size:11px;color:#94a3b8}
-.quote-item .qi-price{font-size:12px;color:#22c55e;font-weight:700}
-.qty{display:flex;align-items:center;gap:6px;background:#0f172a;border-radius:10px;padding:3px}
-.qty button{background:#334155;border:none;color:#e2e8f0;width:26px;height:26px;border-radius:7px;font-size:15px;font-weight:700;cursor:pointer}
-.qty button:active{background:#38bdf8;color:#0f172a}
-.qty .num{min-width:22px;text-align:center;font-size:13px;font-weight:700}
-.qi-del{background:none;border:none;color:#ef4444;font-size:18px;cursor:pointer;padding:4px}
-.modal-foot{padding:14px 18px;border-top:2px solid #334155;background:#0f172a}
-.modal-foot .row{display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px;color:#94a3b8}
-.modal-foot .row.big{font-size:20px;font-weight:900;color:#22c55e;margin-bottom:12px}
-.modal-foot .row.big span:first-child{color:#e2e8f0;font-size:14px;font-weight:700}
-.share-btn{width:100%;background:#25D366;color:#fff;border:none;border-radius:12px;padding:13px;font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-.share-btn:active{transform:scale(.98)}
-.clear-cart{width:100%;background:none;border:1.5px solid #334155;color:#94a3b8;border-radius:12px;padding:10px;font-size:13px;font-weight:700;cursor:pointer;margin-top:8px}
-.footer{position:fixed;bottom:0;left:0;right:0;background:#1e293b;border-top:2px solid #334155;padding:10px 16px;font-size:11px;color:#64748b;text-align:center;z-index:50}
-.footer.hide{display:none}
+.footer{position:fixed;bottom:0;left:0;right:0;background:#1e293b;border-top:2px solid #334155;padding:10px 16px;font-size:11px;color:#64748b;text-align:center;z-index:100}
 </style>
 </head>
 <body>
@@ -92,52 +44,24 @@ h1 span{font-size:11px;color:#64748b;font-weight:400;margin-left:auto}
 <h1>💻 Precios Portátiles <span id="updated">21 Nov 2026</span></h1>
 <input class="search" id="search" placeholder="🔍 Buscar modelo, CPU, marca..." autocomplete="off">
 <div class="filters" id="filters"></div>
-<div class="range-box">
-  <div class="lbl"><span>💰 Rango de precio (Bs)</span><span id="rangeLbl"><b>0</b> — <b>20.000</b></span></div>
-  <div class="range-row">
-    <input type="range" id="rMin" min="0" max="20000" step="100" value="0">
-    <input type="range" id="rMax" min="0" max="20000" step="100" value="20000">
-  </div>
-</div>
 </header>
 
-<div class="count"><span id="count"></span><span class="clear-range" id="clearRange" style="display:none">✕ Limpiar rango</span></div>
+<div class="count" id="count"></div>
 <div id="list"></div>
 
-<div class="footer" id="footer">Precios en Bolivianos (Bs) • Toca "＋ Agregar" para cotizar</div>
-
-<div class="cart-bar" id="cartBar">
-  <div>
-    <div class="info">🧾 <span id="cartCount">0</span> equipo(s) en cotización</div>
-    <div class="total">Total: Bs <span id="cartTotal">0</span></div>
-  </div>
-  <div class="go">Ver cotización →</div>
-</div>
-
-<div class="modal" id="modal">
-  <div class="modal-content">
-    <div class="modal-head">
-      <h2>🧾 Cotización</h2>
-      <button class="close-x" id="closeModal">×</button>
-    </div>
-    <div class="modal-body" id="quoteBody"></div>
-    <div class="modal-foot">
-      <div class="row"><span>Subtotal</span><span id="qSub">Bs 0</span></div>
-      <div class="row"><span>Total equipos</span><span id="qItems">0</span></div>
-      <div class="row big"><span>TOTAL</span><span id="qTotal">Bs 0</span></div>
-      <button class="share-btn" id="shareBtn">📤 Compartir por WhatsApp</button>
-      <button class="clear-cart" id="clearCart">🗑️ Vaciar cotización</button>
-    </div>
-  </div>
-</div>
+<div class="footer">Precios en Bolivianos (Bs) • Toca una tarjeta para ver detalles</div>
 
 <script>
 // ============ BASE DE DATOS ============
+// p = precio base, d = descuento, f = precio final (si está fijo)
 const DATA = [
+// ACER
 {b:"ACER",l:"EBOOK YOGA",m:"CW1557",cpu:"i3-13",ram:"8GB",alm:"256GB M.2",plg:"13.4\"",pan:"2.5K Touch",vid:"Intel UHD",so:"Libre",p:6200,d:0},
 {b:"ACER",l:"ASPIRE",m:"3 15",cpu:"R5-7000",ram:"16GB DDR5",alm:"512GB M.2",plg:"15.6\"",pan:"FHD IPS Touch",vid:"Integrado",so:"Win11 Home",p:7125,d:100},
 {b:"ACER",l:"ASPIRE",m:"A16-51GM-71YF",cpu:"i7-14",ram:"16GB DDR5",alm:"1TB M.2",plg:"15.6\"",pan:"FHD IPS",vid:"RTX 2050 4GB",so:"Libre",p:10980,d:0},
+// APPLE
 {b:"APPLE",l:"AIR",m:"MAC BOOK",cpu:"i5",ram:"8GB DDR3",alm:"128GB",plg:"13.3\"",pan:"No",vid:"Intel UHD",so:"Monterrey",p:4200,d:0},
+// ASUS
 {b:"ASUS",l:"VIVOBOOK",m:"E1504G",cpu:"i3-N305",ram:"8GB DDR4",alm:"512GB M.2",plg:"15.6\"",pan:"FHD",vid:"Intel UHD",so:"Libre",p:6500,d:0,f:6250},
 {b:"ASUS",l:"VIVOBOOK",m:"E1504F",cpu:"R3-7320U",ram:"8GB DDR5",alm:"512GB M.2",plg:"15.6\"",pan:"FHD",vid:"AMD Radeon 610M 2GB",so:"Libre",p:6670,d:0,f:6350},
 {b:"ASUS",l:"VIVOBOOK",m:"E1504F",cpu:"R5-40",ram:"8GB DDR5",alm:"512GB M.2",plg:"15.6\"",pan:"FHD",vid:"AMD Radeon 610M 2GB",so:"Win11 Home",p:6940,d:0},
@@ -148,14 +72,17 @@ const DATA = [
 {b:"ASUS",l:"TUF A16",m:"FA607N",cpu:"R7-7000",ram:"16GB DDR5",alm:"512GB M.2",plg:"16\"",pan:"FHD IPS 144Hz",vid:"RTX 4050 6GB",so:"Win11 Home",p:13900,d:0},
 {b:"ASUS",l:"TUF A16",m:"FA607N",cpu:"R7-170",ram:"16GB DDR5",alm:"512GB M.2",plg:"16\"",pan:"FHD IPS 144Hz",vid:"RTX 4050 6GB",so:"Win11 Home",p:13950,d:0},
 {b:"ASUS",l:"TUF A18",m:"FA808U",cpu:"R7-260",ram:"16GB DDR5",alm:"1TB M.2",plg:"18\"",pan:"WUXGA IPS 144Hz",vid:"RTX 5050 8GB",so:"Win11 Home",p:16900,d:0},
+// ADVANCE
 {b:"ADVANCE",l:"TABLET PC",m:"CN4058",cpu:"N4020",ram:"8GB DDR4",alm:"128GB eMMC",plg:"10.1\"",pan:"FHD IPS Touch desmontable",vid:"Intel UHD",so:"Win11",p:2800,d:0},
 {b:"ADVANCE",l:"LAPTOP",m:"NV9855",cpu:"N4020",ram:"8GB DDR4",alm:"256GB M.2",plg:"15.6\"",pan:"FHD",vid:"Intel UHD",so:"Libre",p:4350,d:0},
+// DELL
 {b:"DELL",l:"MONITOR",m:"E2424HS",cpu:"—",ram:"—",alm:"—",plg:"24\"",pan:"FHD 60Hz",vid:"—",so:"—",p:1850,d:0},
 {b:"DELL",l:"INSPIRON",m:"3501",cpu:"i5-11",ram:"12GB DDR4",alm:"256GB M.2",plg:"15.6\"",pan:"HD",vid:"Intel UHD",so:"Libre",p:6100,d:100},
 {b:"DELL",l:"PRECISION",m:"3550",cpu:"i7-10610U",ram:"16GB DDR4",alm:"256GB M.2",plg:"15.6\"",pan:"HD",vid:"Quadro P520 2GB",so:"Win10 Pro",p:7120,d:100},
 {b:"DELL",l:"DELL 15",m:"DC15250",cpu:"i5-13",ram:"8GB",alm:"512GB M.2",plg:"15.6\"",pan:"FHD Touch",vid:"Intel UHD",so:"Win11 Home",p:7650,d:0},
 {b:"DELL",l:"VOSTRO",m:"PC-ESCRITORIO",cpu:"i5-12",ram:"16GB DDR4",alm:"512GB M.2 + 1TB HDD",plg:"—",pan:"—",vid:"Intel UHD",so:"Win11 Pro",p:9200,d:0},
 {b:"DELL",l:"VOSTRO",m:"PC-ESCRITORIO",cpu:"i7-12",ram:"32GB DDR4",alm:"512GB M.2 + 1TB HDD",plg:"—",pan:"—",vid:"Intel UHD",so:"Win11 Pro",p:11550,d:0},
+// HP
 {b:"HP",l:"HP-REFU",m:"15-AF0023DX",cpu:"R5-3000",ram:"12GB DDR4",alm:"256GB M.2",plg:"15.6\"",pan:"HD Touch",vid:"AMD Vega 2GB",so:"Win11",p:5630,d:0},
 {b:"HP",l:"HP 255 G9",m:"255 G9",cpu:"R3-5425U",ram:"8GB DDR4",alm:"512GB M.2",plg:"15.6\"",pan:"HD",vid:"AMD Vega 2GB",so:"Libre",p:5900,d:0},
 {b:"HP",l:"HP",m:"14-DQ5009NR",cpu:"i3-12",ram:"8GB DDR4",alm:"256GB M.2",plg:"14\"",pan:"HD",vid:"Intel UHD",so:"Win11 Home",p:6100,d:0},
@@ -173,7 +100,9 @@ const DATA = [
 {b:"HP",l:"VICTUS",m:"15-FA2082WM",cpu:"i5-13",ram:"16GB DDR4",alm:"512GB M.2",plg:"15.6\"",pan:"FHD IPS 144Hz",vid:"RTX 4050 6GB",so:"Win11 Home",p:10970,d:0},
 {b:"HP",l:"VICTUS",m:"15-FB3093DX",cpu:"R7-7000",ram:"16GB DDR5",alm:"512GB M.2",plg:"15.6\"",pan:"FHD IPS 144Hz",vid:"RTX 4050 6GB",so:"Win11 Home",p:11650,d:0},
 {b:"HP",l:"VICTUS",m:"15-FA1163DX",cpu:"i7-12",ram:"16GB DDR4",alm:"512GB M.2",plg:"15.6\"",pan:"FHD IPS 144Hz",vid:"RTX 4050 6GB",so:"Win11 Home",p:13170,d:0},
+// HYUNDAI
 {b:"HYUNDAI",l:"HYUNDAI",m:"HTI4CCC4502",cpu:"N4020",ram:"8GB",alm:"256GB M.2",plg:"14.1\"",pan:"HD TN",vid:"Intel UHD",so:"Libre",p:4150,d:100},
+// LENOVO
 {b:"LENOVO",l:"V15",m:"V15 G2 IJL",cpu:"N4500",ram:"8GB DDR4",alm:"256GB M.2",plg:"15.6\"",pan:"FHD",vid:"Intel UHD",so:"Libre",p:4800,d:0,f:4680},
 {b:"LENOVO",l:"V15",m:"V15 G4 AMN",cpu:"Athlon 7000",ram:"8GB DDR5",alm:"256GB M.2",plg:"15.6\"",pan:"FHD",vid:"Integrado",so:"Libre",p:5300,d:0,f:5100},
 {b:"LENOVO",l:"IDEA PAD 3",m:"15ITL05",cpu:"i3-11",ram:"8GB DDR4",alm:"256GB M.2",plg:"15.6\"",pan:"FHD Touch",vid:"Intel UHD",so:"Win10 Home",p:5350,d:0},
@@ -191,22 +120,17 @@ const DATA = [
 {b:"LENOVO",l:"IDEAPAD SLIM",m:"3 15IRU9",cpu:"i5 Ultra",ram:"16GB",alm:"1TB M.2",plg:"15.6\"",pan:"FHD Touch",vid:"Intel UHD",so:"Win11 Home",p:10250,d:0},
 {b:"LENOVO",l:"LOQ",m:"15ARP9",cpu:"R7-7000",ram:"16GB DDR5",alm:"512GB M.2",plg:"15.6\"",pan:"FHD IPS 144Hz",vid:"RTX 4070 8GB",so:"Win11 Home",p:17080,d:0},
 {b:"LENOVO",l:"LOQ",m:"15ARP10E",cpu:"R7-7735HS",ram:"16GB DDR5",alm:"512GB M.2",plg:"15.6\"",pan:"FHD IPS 144Hz",vid:"RTX 4050 6GB",so:"Win11 Home",p:13650,d:0},
+// MSI
 {b:"MSI",l:"THIN",m:"15 B13UC",cpu:"i5-13",ram:"16GB DDR4",alm:"512GB M.2",plg:"15.6\"",pan:"FHD IPS 144Hz",vid:"RTX 3050 4GB",so:"Win11",p:9750,d:100},
 {b:"MSI",l:"THIN",m:"15 B13VF",cpu:"i5-13",ram:"16GB DDR4",alm:"512GB M.2",plg:"15.6\"",pan:"FHD IPS 144Hz",vid:"RTX 4060 8GB",so:"Win11",p:12880,d:100},
+// PC ESCRITORIO
 {b:"PC",l:"ESCRITORIO",m:"CORE i7 3770K",cpu:"i7-3770K",ram:"32GB DDR3",alm:"SSD 500GB SATA",plg:"—",pan:"—",vid:"—",so:"—",p:6500,d:0},
 ];
 
-// ============ ESTADO ============
+// ============ LÓGICA ============
 const $ = id => document.getElementById(id);
 let currentBrand = 'TODOS';
-let rangeMin = 0, rangeMax = 20000;
-let cart = JSON.parse(localStorage.getItem('cart') || '{}'); // {index: qty}
 
-function finalPrice(item){ return item.f != null ? item.f : item.p - (item.d || 0); }
-function fmt(n){ return n.toLocaleString('es-BO'); }
-function saveCart(){ localStorage.setItem('cart', JSON.stringify(cart)); }
-
-// ============ FILTROS DE MARCA ============
 const brands = ['TODOS', ...new Set(DATA.map(x => x.b))];
 const filtersEl = $('filters');
 brands.forEach(b => {
@@ -222,41 +146,55 @@ brands.forEach(b => {
   filtersEl.appendChild(btn);
 });
 
-// ============ SLIDER DE RANGO ============
-const rMin = $('rMin'), rMax = $('rMax');
-function updateRangeLbl(){
-  $('rangeLbl').innerHTML = `<b>${fmt(rangeMin)}</b> — <b>${fmt(rangeMax)}</b>`;
-  $('clearRange').style.display = (rangeMin > 0 || rangeMax < 20000) ? 'inline' : 'none';
+function finalPrice(item){
+  if(item.f != null) return item.f;
+  return item.p - (item.d || 0);
 }
-rMin.oninput = () => {
-  rangeMin = +rMin.value;
-  if(rangeMin > rangeMax) rMin.value = rangeMax;
-  rangeMin = +rMin.value;
-  updateRangeLbl(); render();
-};
-rMax.oninput = () => {
-  rangeMax = +rMax.value;
-  if(rangeMax < rangeMin) rMax.value = rangeMin;
-  rangeMax = +rMax.value;
-  updateRangeLbl(); render();
-};
-$('clearRange').onclick = () => {
-  rangeMin = 0; rangeMax = 20000;
-  rMin.value = 0; rMax.value = 20000;
-  updateRangeLbl(); render();
-};
 
-// ============ RENDER ============
+function fmt(n){ return n.toLocaleString('es-BO'); }
+
 function render(){
   const q = $('search').value.toLowerCase().trim();
   const list = $('list');
-  const filtered = DATA.map((item, idx) => ({...item, _idx: idx})).filter(item => {
+  const filtered = DATA.filter(item => {
     if(currentBrand !== 'TODOS' && item.b !== currentBrand) return false;
-    const fp = finalPrice(item);
-    if(fp < rangeMin || fp > rangeMax) return false;
     if(!q) return true;
     const hay = [item.b,item.l,item.m,item.cpu,item.ram,item.alm,item.vid,item.so,item.pan].join(' ').toLowerCase();
     return q.split(/\s+/).every(t => hay.includes(t));
   });
 
-  $('count').textContent = `${filtered.length} resultado${filtered.length !== 1 ? 's' : '
+  $('count').textContent = `${filtered.length} resultado${filtered.length !== 1 ? 's' : ''}`;
+
+  if(filtered.length === 0){
+    list.innerHTML = '<div class="empty"><div class="emoji">🔎</div><div>Sin resultados</div><div style="font-size:12px;margin-top:6px">Prueba con otra palabra</div></div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(item => {
+    const fp = finalPrice(item);
+    const hasDiscount = item.f != null ? (item.p !== item.f) : (item.d > 0);
+    const disc = item.f != null ? (item.p - item.f) : (item.d || 0);
+    return `
+    <div class="laptop">
+      <div class="brand">${item.b} • ${item.l}</div>
+      <div class="model">${item.m}</div>
+      <div class="specs">
+        <b>CPU:</b> ${item.cpu} • <b>RAM:</b> ${item.ram}<br>
+        <b>Almac.:</b> ${item.alm} • <b>Pantalla:</b> ${item.plg} ${item.pan}<br>
+        <b>Video:</b> ${item.vid} • <b>SO:</b> ${item.so}
+      </div>
+      <div class="price-row">
+        <div>
+          ${hasDiscount ? `<div class="price-base">Antes: Bs ${fmt(item.p)}</div>` : ''}
+          <div class="price-final">Bs ${fmt(fp)} ${hasDiscount ? `<span class="discount">−${fmt(disc)}</span>` : ''}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+$('search').addEventListener('input', render);
+render();
+</script>
+</body>
+</html>
