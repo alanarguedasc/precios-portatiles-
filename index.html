@@ -52,16 +52,11 @@ h1 span{font-size:11px;color:#64748b;font-weight:400;margin-left:auto}
 <div class="footer">Precios en Bolivianos (Bs) • Toca una tarjeta para ver detalles</div>
 
 <script>
-// ============ BASE DE DATOS ============
-// p = precio base, d = descuento, f = precio final (si está fijo)
 const DATA = [
-// ACER
 {b:"ACER",l:"EBOOK YOGA",m:"CW1557",cpu:"i3-13",ram:"8GB",alm:"256GB M.2",plg:"13.4\"",pan:"2.5K Touch",vid:"Intel UHD",so:"Libre",p:6200,d:0},
 {b:"ACER",l:"ASPIRE",m:"3 15",cpu:"R5-7000",ram:"16GB DDR5",alm:"512GB M.2",plg:"15.6\"",pan:"FHD IPS Touch",vid:"Integrado",so:"Win11 Home",p:7125,d:100},
 {b:"ACER",l:"ASPIRE",m:"A16-51GM-71YF",cpu:"i7-14",ram:"16GB DDR5",alm:"1TB M.2",plg:"15.6\"",pan:"FHD IPS",vid:"RTX 2050 4GB",so:"Libre",p:10980,d:0},
-// APPLE
 {b:"APPLE",l:"AIR",m:"MAC BOOK",cpu:"i5",ram:"8GB DDR3",alm:"128GB",plg:"13.3\"",pan:"No",vid:"Intel UHD",so:"Monterrey",p:4200,d:0},
-// ASUS
 {b:"ASUS",l:"VIVOBOOK",m:"E1504G",cpu:"i3-N305",ram:"8GB DDR4",alm:"512GB M.2",plg:"15.6\"",pan:"FHD",vid:"Intel UHD",so:"Libre",p:6500,d:0,f:6250},
 {b:"ASUS",l:"VIVOBOOK",m:"E1504F",cpu:"R3-7320U",ram:"8GB DDR5",alm:"512GB M.2",plg:"15.6\"",pan:"FHD",vid:"AMD Radeon 610M 2GB",so:"Libre",p:6670,d:0,f:6350},
 {b:"ASUS",l:"VIVOBOOK",m:"E1504F",cpu:"R5-40",ram:"8GB DDR5",alm:"512GB M.2",plg:"15.6\"",pan:"FHD",vid:"AMD Radeon 610M 2GB",so:"Win11 Home",p:6940,d:0},
@@ -72,17 +67,14 @@ const DATA = [
 {b:"ASUS",l:"TUF A16",m:"FA607N",cpu:"R7-7000",ram:"16GB DDR5",alm:"512GB M.2",plg:"16\"",pan:"FHD IPS 144Hz",vid:"RTX 4050 6GB",so:"Win11 Home",p:13900,d:0},
 {b:"ASUS",l:"TUF A16",m:"FA607N",cpu:"R7-170",ram:"16GB DDR5",alm:"512GB M.2",plg:"16\"",pan:"FHD IPS 144Hz",vid:"RTX 4050 6GB",so:"Win11 Home",p:13950,d:0},
 {b:"ASUS",l:"TUF A18",m:"FA808U",cpu:"R7-260",ram:"16GB DDR5",alm:"1TB M.2",plg:"18\"",pan:"WUXGA IPS 144Hz",vid:"RTX 5050 8GB",so:"Win11 Home",p:16900,d:0},
-// ADVANCE
 {b:"ADVANCE",l:"TABLET PC",m:"CN4058",cpu:"N4020",ram:"8GB DDR4",alm:"128GB eMMC",plg:"10.1\"",pan:"FHD IPS Touch desmontable",vid:"Intel UHD",so:"Win11",p:2800,d:0},
 {b:"ADVANCE",l:"LAPTOP",m:"NV9855",cpu:"N4020",ram:"8GB DDR4",alm:"256GB M.2",plg:"15.6\"",pan:"FHD",vid:"Intel UHD",so:"Libre",p:4350,d:0},
-// DELL
 {b:"DELL",l:"MONITOR",m:"E2424HS",cpu:"—",ram:"—",alm:"—",plg:"24\"",pan:"FHD 60Hz",vid:"—",so:"—",p:1850,d:0},
 {b:"DELL",l:"INSPIRON",m:"3501",cpu:"i5-11",ram:"12GB DDR4",alm:"256GB M.2",plg:"15.6\"",pan:"HD",vid:"Intel UHD",so:"Libre",p:6100,d:100},
 {b:"DELL",l:"PRECISION",m:"3550",cpu:"i7-10610U",ram:"16GB DDR4",alm:"256GB M.2",plg:"15.6\"",pan:"HD",vid:"Quadro P520 2GB",so:"Win10 Pro",p:7120,d:100},
 {b:"DELL",l:"DELL 15",m:"DC15250",cpu:"i5-13",ram:"8GB",alm:"512GB M.2",plg:"15.6\"",pan:"FHD Touch",vid:"Intel UHD",so:"Win11 Home",p:7650,d:0},
 {b:"DELL",l:"VOSTRO",m:"PC-ESCRITORIO",cpu:"i5-12",ram:"16GB DDR4",alm:"512GB M.2 + 1TB HDD",plg:"—",pan:"—",vid:"Intel UHD",so:"Win11 Pro",p:9200,d:0},
 {b:"DELL",l:"VOSTRO",m:"PC-ESCRITORIO",cpu:"i7-12",ram:"32GB DDR4",alm:"512GB M.2 + 1TB HDD",plg:"—",pan:"—",vid:"Intel UHD",so:"Win11 Pro",p:11550,d:0},
-// HP
 {b:"HP",l:"HP-REFU",m:"15-AF0023DX",cpu:"R5-3000",ram:"12GB DDR4",alm:"256GB M.2",plg:"15.6\"",pan:"HD Touch",vid:"AMD Vega 2GB",so:"Win11",p:5630,d:0},
 {b:"HP",l:"HP 255 G9",m:"255 G9",cpu:"R3-5425U",ram:"8GB DDR4",alm:"512GB M.2",plg:"15.6\"",pan:"HD",vid:"AMD Vega 2GB",so:"Libre",p:5900,d:0},
 {b:"HP",l:"HP",m:"14-DQ5009NR",cpu:"i3-12",ram:"8GB DDR4",alm:"256GB M.2",plg:"14\"",pan:"HD",vid:"Intel UHD",so:"Win11 Home",p:6100,d:0},
@@ -100,9 +92,7 @@ const DATA = [
 {b:"HP",l:"VICTUS",m:"15-FA2082WM",cpu:"i5-13",ram:"16GB DDR4",alm:"512GB M.2",plg:"15.6\"",pan:"FHD IPS 144Hz",vid:"RTX 4050 6GB",so:"Win11 Home",p:10970,d:0},
 {b:"HP",l:"VICTUS",m:"15-FB3093DX",cpu:"R7-7000",ram:"16GB DDR5",alm:"512GB M.2",plg:"15.6\"",pan:"FHD IPS 144Hz",vid:"RTX 4050 6GB",so:"Win11 Home",p:11650,d:0},
 {b:"HP",l:"VICTUS",m:"15-FA1163DX",cpu:"i7-12",ram:"16GB DDR4",alm:"512GB M.2",plg:"15.6\"",pan:"FHD IPS 144Hz",vid:"RTX 4050 6GB",so:"Win11 Home",p:13170,d:0},
-// HYUNDAI
 {b:"HYUNDAI",l:"HYUNDAI",m:"HTI4CCC4502",cpu:"N4020",ram:"8GB",alm:"256GB M.2",plg:"14.1\"",pan:"HD TN",vid:"Intel UHD",so:"Libre",p:4150,d:100},
-// LENOVO
 {b:"LENOVO",l:"V15",m:"V15 G2 IJL",cpu:"N4500",ram:"8GB DDR4",alm:"256GB M.2",plg:"15.6\"",pan:"FHD",vid:"Intel UHD",so:"Libre",p:4800,d:0,f:4680},
 {b:"LENOVO",l:"V15",m:"V15 G4 AMN",cpu:"Athlon 7000",ram:"8GB DDR5",alm:"256GB M.2",plg:"15.6\"",pan:"FHD",vid:"Integrado",so:"Libre",p:5300,d:0,f:5100},
 {b:"LENOVO",l:"IDEA PAD 3",m:"15ITL05",cpu:"i3-11",ram:"8GB DDR4",alm:"256GB M.2",plg:"15.6\"",pan:"FHD Touch",vid:"Intel UHD",so:"Win10 Home",p:5350,d:0},
@@ -120,14 +110,11 @@ const DATA = [
 {b:"LENOVO",l:"IDEAPAD SLIM",m:"3 15IRU9",cpu:"i5 Ultra",ram:"16GB",alm:"1TB M.2",plg:"15.6\"",pan:"FHD Touch",vid:"Intel UHD",so:"Win11 Home",p:10250,d:0},
 {b:"LENOVO",l:"LOQ",m:"15ARP9",cpu:"R7-7000",ram:"16GB DDR5",alm:"512GB M.2",plg:"15.6\"",pan:"FHD IPS 144Hz",vid:"RTX 4070 8GB",so:"Win11 Home",p:17080,d:0},
 {b:"LENOVO",l:"LOQ",m:"15ARP10E",cpu:"R7-7735HS",ram:"16GB DDR5",alm:"512GB M.2",plg:"15.6\"",pan:"FHD IPS 144Hz",vid:"RTX 4050 6GB",so:"Win11 Home",p:13650,d:0},
-// MSI
 {b:"MSI",l:"THIN",m:"15 B13UC",cpu:"i5-13",ram:"16GB DDR4",alm:"512GB M.2",plg:"15.6\"",pan:"FHD IPS 144Hz",vid:"RTX 3050 4GB",so:"Win11",p:9750,d:100},
 {b:"MSI",l:"THIN",m:"15 B13VF",cpu:"i5-13",ram:"16GB DDR4",alm:"512GB M.2",plg:"15.6\"",pan:"FHD IPS 144Hz",vid:"RTX 4060 8GB",so:"Win11",p:12880,d:100},
-// PC ESCRITORIO
 {b:"PC",l:"ESCRITORIO",m:"CORE i7 3770K",cpu:"i7-3770K",ram:"32GB DDR3",alm:"SSD 500GB SATA",plg:"—",pan:"—",vid:"—",so:"—",p:6500,d:0},
 ];
 
-// ============ LÓGICA ============
 const $ = id => document.getElementById(id);
 let currentBrand = 'TODOS';
 
@@ -195,6 +182,11 @@ function render(){
 
 $('search').addEventListener('input', render);
 render();
+
+// ===== SERVICE WORKER (modo offline) =====
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(console.error);
+}
 </script>
 </body>
 </html>
