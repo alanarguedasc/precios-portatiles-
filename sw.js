@@ -1,5 +1,5 @@
-const CACHE = 'precios-v1';
-const ARCHIVOS = ['./', './index.html', './manifest.json'];
+const CACHE_NAME = 'precios-portatiles-v1';
+const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
