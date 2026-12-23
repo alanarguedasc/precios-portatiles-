@@ -185,7 +185,7 @@ render();
 
 // ===== SERVICE WORKER (modo offline) =====
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(console.error);
+  navigator.serviceWorker.register('sw.js');
 }
 </script>
 </body>
